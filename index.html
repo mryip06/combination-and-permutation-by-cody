@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>排列與組合總複習 | Permutation &amp; Combination Revision</title>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMath(document.body)"></script>
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-text: #b91c1c;
+      --steps-bg: #f1f5f9;
+      --steps-border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 15px 60px 15px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Start Screen */
+    .start-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 32px 26px;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.06);
+      margin-top: 10px;
+    }
+
+    .topic-banner {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .choice-section {
+      margin-bottom: 24px;
+    }
+
+    .choice-section-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-card:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .choice-card.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+
+    .choice-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .choice-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Expression Input Guide */
+    .guide-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .guide-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .guide-notes {
+      font-size: 0.9rem;
+      color: #334155;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .guide-table-wrap {
+      overflow-x: auto;
+    }
+
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #ffffff;
+    }
+
+    .guide-table th,
+    .guide-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .guide-table th {
+      background: #eef2ff;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .guide-table code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #0f172a;
+      font-size: 0.85rem;
+    }
+
+    .start-actions {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .start-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 14px 40px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .start-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Quiz Screen */
+    #quiz-screen {
+      display: none;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .status-item {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    #timer-display {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible Quick Guide in Quiz Screen */
+    .quiz-guide-details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+    }
+
+    .quiz-guide-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-guide-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .quiz-guide-details summary::after {
+      content: "▼";
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+    }
+
+    .quiz-guide-details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .quiz-guide-inner {
+      margin-top: 14px;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 30px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .q-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .scenario-header {
+      background-color: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: #334155;
+    }
+
+    .sub-part-container {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .sub-part-prompt {
+      font-size: 0.96rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .input-label {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .input-row input[type="text"] {
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.96rem;
+      outline: none;
+      width: 240px;
+      max-width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-row input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-row input[type="text"]:disabled {
+      background-color: #e2e8f0;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .unit-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .check-btn {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.2s;
+    }
+
+    .check-btn:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .check-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Feedback & Steps */
+    .feedback {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .feedback.correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      display: inline-block;
+    }
+
+    .feedback.incorrect {
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      display: inline-block;
+    }
+
+    .steps-box {
+      background-color: var(--steps-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.91rem;
+      color: #334155;
+      display: none;
+      margin-top: 10px;
+      line-height: 1.65;
+    }
+
+    .steps-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    /* Final Submit Area */
+    .finish-section {
+      text-align: center;
+      margin: 34px 0 30px 0;
+    }
+
+    #finish-btn {
+      background-color: #059669;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 14px 42px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+
+    #finish-btn:hover:not(:disabled) {
+      background-color: #047857;
+      transform: translateY(-1px);
+    }
+
+    #finish-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Standardized Score Banner */
+    #score-banner {
+      display: none;
+      padding: 24px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .banner-good { background-color: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    .banner-nice { background-color: #e0f2fe; color: #0369a1; border: 1.5px solid #7dd3fc; }
+    .banner-ok { background-color: #fef9c3; color: #a16207; border: 1.5px solid #fde047; }
+    .banner-try { background-color: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+    .restart-btn {
+      background-color: #1e293b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .restart-btn:hover {
+      background-color: #0f172a;
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-row input[type="text"] {
+        width: 100%;
+      }
+      .check-btn {
+        width: 100%;
+      }
+      .status-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1 id="ui-title">排列與組合總複習互動練習</h1>
+    <p id="ui-subtitle">中至高階排列、組合與混合應用題（共 50 個計分項目）</p>
+  </div>
+
+  <!-- PAGE 1: START SCREEN -->
+  <div id="start-screen" class="start-card">
+    <div class="topic-banner">
+      <div class="topic-tag" id="ui-topic">課題：排列與組合總複習 (Permutation &amp; Combination Revision)</div>
+    </div>
+
+    <!-- Language Multiple-Choice Cards -->
+    <div class="choice-section">
+      <span class="choice-section-label" id="lbl-lang">選擇語言 / Select Language</span>
+      <div class="cards-grid">
+        <label class="choice-card active" id="lang-card-zh" onclick="selectLangCard('zh')">
+          <input type="radio" name="lang-choice" value="zh" checked>
+          <div class="choice-title">繁體中文 (Traditional Chinese)</div>
+          <div class="choice-sub">以繁體中文顯示題目與解題步驟</div>
+        </label>
+        <label class="choice-card" id="lang-card-en" onclick="selectLangCard('en')">
+          <input type="radio" name="lang-choice" value="en">
+          <div class="choice-title">English</div>
+          <div class="choice-sub">Display all prompts and solutions in English</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Dual-Mode Multiple-Choice Cards -->
+    <div class="choice-section">
+      <span class="choice-section-label" id="lbl-mode">選擇模式 / Select Mode</span>
+      <div class="cards-grid">
+        <label class="choice-card active" id="mode-card-quiz" onclick="selectModeCard('quiz')">
+          <input type="radio" name="mode-choice" value="quiz" checked>
+          <div class="choice-title" id="mode-quiz-title">測驗模式 (Quiz Mode)</div>
+          <div class="choice-sub" id="mode-quiz-sub">全部作答後統一交卷並顯示成績與詳解</div>
+        </label>
+        <label class="choice-card" id="mode-card-exercise" onclick="selectModeCard('exercise')">
+          <input type="radio" name="mode-choice" value="exercise">
+          <div class="choice-title" id="mode-ex-title">練習模式 (Exercise Mode)</div>
+          <div class="choice-sub" id="mode-ex-sub">逐題提交並即時查看對錯及詳細解題步驟</div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Mandatory Start-Screen Expression Input Guide -->
+    <div class="guide-box" id="start-guide-box"></div>
+
+    <!-- Arrow Proceed Button -->
+    <div class="start-actions">
+      <button class="start-btn" id="start-btn" onclick="startQuiz()">開始練習 ➔</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: QUIZ / EXERCISE SCREEN -->
+  <div id="quiz-screen">
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="mode-pill" id="header-mode-badge">測驗模式</span>
+        <div class="status-item" id="progress-display">進度: 0 / 50 已作答</div>
+      </div>
+      <div class="status-item" id="timer-display">時間: 0秒</div>
+    </div>
+
+    <!-- Collapsible Expression Input Guide -->
+    <details class="quiz-guide-details">
+      <summary id="quiz-guide-summary">🧮 算式輸入指南 / Expression Input Guide (點擊展開或收起)</summary>
+      <div class="quiz-guide-inner" id="quiz-guide-box"></div>
+    </details>
+
+    <!-- Score Banner -->
+    <div id="score-banner"></div>
+
+    <!-- Questions Container -->
+    <div id="questions-wrapper"></div>
+
+    <!-- Final Action -->
+    <div class="finish-section">
+      <button id="finish-btn" onclick="finishQuiz()">完成測驗並查看成績</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* -----------------------------------------------------------
+     1. CENTRALIZED SECURE ANSWERS LOOKUP (50 SCORABLES)
+     ----------------------------------------------------------- */
+  const quizAnswers = {
+    1: "156",
+    2: "216",
+    3: "960",
+    4: "2880",
+    5: "11520",
+    6: "151800",
+    7: "116",
+    8: "108336",
+    9: "536",
+    10: "90",
+    11: "5775",
+    12: "270",
+    13: "1316",
+    14: "1080",
+    15: "24000",
+    16: "2880",
+    17: "8640",
+    18: "2400",
+    19: "576",
+    20: "112",
+    "21a": "40320", "21b": "4320", "21c": "2880",
+    "22a": "720",   "22b": "220",  "22c": "200",
+    "23a": "2002",  "23b": "840",  "23c": "800",
+    "24a": "22308", "24b": "454480", "24c": "685464",
+    "25a": "495",   "25b": "6300", "25c": "7560",
+    "26a": "35",    "26b": "56",   "26c": "5760",
+    "27a": "3276000", "27b": "1867866560", "27c": "49140000",
+    "28a": "32",    "28b": "135",  "28c": "150",
+    "29a": "126",   "29b": "66",   "29c": "42",
+    "30a": "2700",  "30b": "270000", "30c": "78624"
+  };
+
+  const questionKeys = [
+    "1","2","3","4","5","6","7","8","9","10",
+    "11","12","13","14","15","16","17","18","19","20",
+    "21a","21b","21c","22a","22b","22c","23a","23b","23c","24a","24b","24c",
+    "25a","25b","25c","26a","26b","26c","27a","27b","27c","28a","28b","28c",
+    "29a","29b","29c","30a","30b","30c"
+  ];
+  const totalPoints = questionKeys.length; // 50
+
+  /* -----------------------------------------------------------
+     2. SAFE VANILLA JS RECURSIVE-DESCENT EXPRESSION EVALUATOR
+        Supports C/nCr, P/nPr, !, sqrt(), and implicit multiplication
+     ----------------------------------------------------------- */
+  function evaluateMathExpression(raw, maxBoundary = 1e15) {
+    if (typeof raw !== 'string') return null;
+    const expr = raw.trim()
+      .replace(/[,$]/g, '')
+      .replace(/[×✕]/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/[−–—]/g, '-')
+      .replace(/（/g, '(')
+      .replace(/）/g, ')')
+      .replace(/！/g, '!');
+
+    if (!expr) return null;
+
+    const tokens = [];
+    let i = 0;
+    while (i < expr.length) {
+      const ch = expr[i];
+      if (/\s/.test(ch)) { i++; continue; }
+
+      if (/[0-9.]/.test(ch)) {
+        let numStr = '';
+        let dotCount = 0;
+        while (i < expr.length && /[0-9.]/.test(expr[i])) {
+          if (expr[i] === '.') dotCount++;
+          if (dotCount > 1) return NaN;
+          numStr += expr[i++];
+        }
+        if (numStr === '.') return NaN;
+        tokens.push({ type: 'NUM', val: parseFloat(numStr) });
+        continue;
+      }
+
+      if (/[a-zA-Z]/.test(ch)) {
+        let id = '';
+        while (i < expr.length && /[a-zA-Z]/.test(expr[i])) {
+          id += expr[i++];
+        }
+        const lower = id.toLowerCase();
+        if (lower === 'ncr' || lower === 'c') {
+          tokens.push({ type: 'COMB', val: 'ncr' });
+        } else if (lower === 'npr' || lower === 'p') {
+          tokens.push({ type: 'COMB', val: 'npr' });
+        } else if (lower === 'sqrt') {
+          tokens.push({ type: 'FUNC', val: 'sqrt' });
+        } else if (lower === 'pi') {
+          tokens.push({ type: 'NUM', val: Math.PI });
+        } else {
+          return NaN;
+        }
+        continue;
+      }
+
+      if ('+-*/^%!()'.includes(ch)) {
+        tokens.push({ type: 'OP', val: ch });
+        i++;
+        continue;
+      }
+
+      return NaN;
+    }
+
+    if (tokens.length === 0) return null;
+
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const consume = () => tokens[pos++];
+
+    function safeFactorial(n) {
+      if (!Number.isFinite(n) || !Number.isInteger(n) || n < 0) return NaN;
+      if (n <= 1) return 1;
+      let res = 1;
+      for (let k = 2; k <= n; k++) {
+        res *= k;
+        if (!Number.isFinite(res) || res > maxBoundary) return Infinity;
+      }
+      return res;
+    }
+
+    function safeNPr(n, r) {
+      if (!Number.isFinite(n) || !Number.isFinite(r) || !Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) return NaN;
+      let res = 1;
+      for (let k = 0; k < r; k++) {
+        res *= (n - k);
+        if (!Number.isFinite(res) || res > maxBoundary) return Infinity;
+      }
+      return res;
+    }
+
+    function safeNCr(n, r) {
+      if (!Number.isFinite(n) || !Number.isFinite(r) || !Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) return NaN;
+      const kMax = Math.min(r, n - r);
+      let res = 1;
+      for (let k = 0; k < kMax; k++) {
+        res = (res * (n - k)) / (k + 1);
+        if (!Number.isFinite(res) || res > maxBoundary) return Infinity;
+      }
+      return Math.abs(res - Math.round(res)) < 1e-6 ? Math.round(res) : res;
+    }
+
+    // Precedence: ( ) & sqrt -> Postfix ! -> nCr/C/nPr/P -> ^ -> Postfix % -> Unary +/- -> */ (with implicit *) -> +-
+    function parsePrimary() {
+      const tk = peek();
+      if (!tk) return NaN;
+
+      if (tk.type === 'NUM') {
+        consume();
+        return tk.val;
+      }
+      if (tk.type === 'FUNC' && tk.val === 'sqrt') {
+        consume();
+        const open = peek();
+        if (!open || open.type !== 'OP' || open.val !== '(') return NaN;
+        consume();
+        const inner = parseAddSub();
+        const close = peek();
+        if (!close || close.type !== 'OP' || close.val !== ')') return NaN;
+        consume();
+        if (!Number.isFinite(inner) || inner < 0) return NaN;
+        return Math.sqrt(inner);
+      }
+      if (tk.type === 'OP' && tk.val === '(') {
+        consume();
+        const inner = parseAddSub();
+        const close = peek();
+        if (!close || close.type !== 'OP' || close.val !== ')') return NaN;
+        consume();
+        return inner;
+      }
+      return NaN;
+    }
+
+    function parseFactorial() {
+      let val = parsePrimary();
+      while (peek() && peek().type === 'OP' && peek().val === '!') {
+        consume();
+        val = safeFactorial(val);
+      }
+      return val;
+    }
+
+    function parseComb() {
+      let left = parseFactorial();
+      while (peek() && peek().type === 'COMB') {
+        const op = consume().val;
+        const right = parseFactorial();
+        left = (op === 'ncr') ? safeNCr(left, right) : safeNPr(left, right);
+      }
+      return left;
+    }
+
+    function parsePower() {
+      const base = parseComb();
+      if (peek() && peek().type === 'OP' && peek().val === '^') {
+        consume();
+        const exp = parsePower(); // right-associative
+        const res = Math.pow(base, exp);
+        if (!Number.isFinite(res) || Math.abs(res) > maxBoundary) return Infinity;
+        return res;
+      }
+      return base;
+    }
+
+    function parsePercent() {
+      let val = parsePower();
+      while (peek() && peek().type === 'OP' && peek().val === '%') {
+        consume();
+        val = val / 100;
+      }
+      return val;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().type === 'OP' && (peek().val === '+' || peek().val === '-')) {
+        const op = consume().val;
+        const val = parseUnary();
+        return op === '-' ? -val : val;
+      }
+      return parsePercent();
+    }
+
+    function parseMulDiv() {
+      let left = parseUnary();
+      while (peek()) {
+        if (peek().type === 'OP' && (peek().val === '*' || peek().val === '/')) {
+          const op = consume().val;
+          const right = parseUnary();
+          if (op === '*') {
+            left = left * right;
+          } else {
+            if (right === 0) return NaN;
+            left = left / right;
+          }
+          if (!Number.isFinite(left) || Math.abs(left) > maxBoundary) return Infinity;
+        } else if (
+          peek().type === 'NUM' ||
+          peek().type === 'FUNC' ||
+          (peek().type === 'OP' && peek().val === '(')
+        ) {
+          // Implicit multiplication: e.g. "3C2 4P4", "2(5C2)", "(3C2)(4P4)"
+          const right = parseUnary();
+          left = left * right;
+          if (!Number.isFinite(left) || Math.abs(left) > maxBoundary) return Infinity;
+        } else {
+          break;
+        }
+      }
+      return left;
+    }
+
+    function parseAddSub() {
+      let left = parseMulDiv();
+      while (peek() && peek().type === 'OP' && (peek().val === '+' || peek().val === '-')) {
+        const op = consume().val;
+        const right = parseMulDiv();
+        left = op === '+' ? left + right : left - right;
+        if (!Number.isFinite(left) || Math.abs(left) > maxBoundary) return Infinity;
+      }
+      return left;
+    }
+
+    const result = parseAddSub();
+    if (pos !== tokens.length) return NaN;
+    return result;
+  }
+
+  function isAnswerCorrect(qKey, rawInput) {
+    const target = quizAnswers[qKey];
+    if (["A", "B", "C", "D"].includes(target)) {
+      return rawInput.trim().toUpperCase() === target;
+    }
+    const targetNum = Number(target);
+    const maxBoundary = Math.max(1e15, Math.abs(targetNum) * 1e6);
+    const evaluated = evaluateMathExpression(rawInput, maxBoundary);
+    if (evaluated === null || Number.isNaN(evaluated) || !Number.isFinite(evaluated)) {
+      return false;
+    }
+    return Math.abs(evaluated - targetNum) <= 1e-6;
+  }
+
+  /* -----------------------------------------------------------
+     3. BILINGUAL CONTENT DICTIONARY (i18n)
+     ----------------------------------------------------------- */
+  const guideTableHTML = `
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Symbol / 符號</th>
+            <th>Meaning (EN / 繁中)</th>
+            <th>Example Input / 輸入例子</th>
+            <th>Evaluated Result / 計算結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>+</code></td><td>Addition / 加法</td><td><code>12 + 8</code></td><td><code>20</code></td></tr>
+          <tr><td><code>-</code></td><td>Subtraction or negative / 減法或負號</td><td><code>100 - 25</code>, <code>-3</code></td><td><code>75</code>, <code>-3</code></td></tr>
+          <tr><td><code>*</code></td><td>Multiplication / 乘法 (or space/brackets: <code>3C2 4P4</code>)</td><td><code>100 * 0.95</code>, <code>3C2 4P4</code></td><td><code>95</code>, <code>72</code></td></tr>
+          <tr><td><code>/</code></td><td>Division or fraction / 除法或分數</td><td><code>3 / 4</code>, <code>19 / 20</code></td><td><code>0.75</code>, <code>0.95</code></td></tr>
+          <tr><td><code>%</code></td><td>Percentage (<code>÷ 100</code>) / 百分號 (<code>÷ 100</code>)</td><td><code>100 * 95%</code>, <code>1 - 5%</code></td><td><code>95</code>, <code>0.95</code></td></tr>
+          <tr><td><code>^</code></td><td>Power or exponent / 次方（冪）</td><td><code>2^3</code>, <code>1.05^2</code></td><td><code>8</code>, <code>1.1025</code></td></tr>
+          <tr><td><code>!</code></td><td>Factorial / 階乘</td><td><code>5!</code>, <code>0!</code></td><td><code>120</code>, <code>1</code></td></tr>
+          <tr><td><code>( )</code></td><td>Brackets for order of operations / 括號</td><td><code>(500 - 420) / 500 * 100</code></td><td><code>16</code></td></tr>
+          <tr><td><code>nCr</code> / <code>C</code></td><td>Combination / 組合數</td><td><code>5nCr2</code>, <code>5C2</code></td><td><code>10</code></td></tr>
+          <tr><td><code>nPr</code> / <code>P</code></td><td>Permutation / 排列數</td><td><code>5nPr2</code>, <code>5P2</code></td><td><code>20</code></td></tr>
+          <tr><td><code>sqrt(x)</code></td><td>Square root / 平方根</td><td><code>sqrt(16)</code></td><td><code>4</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  const i18n = {
+    zh: {
+      title: "排列與組合總複習互動練習",
+      subtitle: "中至高階排列、組合與混合應用題（共 50 個計分項目）",
+      topicTag: "課題：排列與組合總複習 (Permutation & Combination Revision)",
+      langLabel: "選擇語言 / Select Language",
+      modeLabel: "選擇模式 / Select Mode",
+      modeQuizTitle: "測驗模式 (Quiz Mode)",
+      modeQuizSub: "全部作答後統一交卷並顯示成績與詳解",
+      modeExTitle: "練習模式 (Exercise Mode)",
+      modeExSub: "逐題提交並即時查看對錯及詳細解題步驟",
+      guideTitle: "🧮 算式輸入指南 / Expression Input Guide",
+      guideNotes: "1. 你可以直接輸入<strong>最終數值</strong>（例如 <code>156</code>）或輸入<strong>數學算式</strong>（例如 <code>3C2 4P4</code>、<code>10C3 - 4C3</code>、<code>4 * 2! * 5!</code>）。<br>2. <strong>切勿輸入 <code>=</code> 號或單位</strong>（例如不要輸入 <code>= 156</code> 或 <code>156 個</code>）。",
+      quizGuideSummary: "🧮 算式輸入指南 / Expression Input Guide (點擊展開或收起)",
+      startBtn: "開始練習 ➔",
+      badgeQuiz: "測驗模式",
+      badgeExercise: "練習模式",
+      progressLabel: "進度",
+      answeredText: "已作答",
+      timeLabel: "時間",
+      secLabel: "秒",
+      sec1Heading: "📌 第一部分：短答題（第 1–20 題，共 20 分）",
+      sec2Heading: "🧩 第二部分：結構化多部分題目（第 21–30 題，共 30 分）",
+      submitSingle: "提交",
+      finishQuizBtn: "完成測驗並查看成績",
+      finishExBtn: "完成練習並查看總評",
+      placeholderText: "輸入你的答案",
+      correct: "✓ 答對了！(+1 分)",
+      incorrect: "✗ 答案不正確。",
+      stepsLabel: "詳細解題步驟：",
+      restartBtn: "重新挑戰 🔄",
+      scoreSummaryLabel: "總得分",
+      timeUsedLabel: "總用時",
+      grades: { good: "優秀", nice: "很好", ok: "一般", tryAgain: "再試一次" },
+      types: { perm: "排列", comb: "組合", mixed: "混合" },
+      shortQ: [
+        { id: 1, type: "perm", title: "第 1 題", prompt: "用數字 \\(0, 2, 3, 5, 7, 8\\) 組成一個沒有重複數字的四位<strong>偶數</strong>，共有多少個？", label: "數目 = ", unit: "個", steps: "分類討論個位數字：<br>1. <strong>個位為 0</strong>：千、百、十位從餘下 5 個數字中選 3 個排列，有 \\(P_3^5 = 5 \\times 4 \\times 3 = 60\\) 個。<br>2. <strong>個位為 2 或 8</strong>（2 種選擇）：千位不能是 0 且不能重複（4 種選擇），百、十位從餘下 4 個數字中選 2 個（\\(P_2^4 = 12\\)），有 \\(2 \\times 4 \\times 12 = 96\\) 個。<br>總數 \\(= 60 + 96 = 156\\)。" },
+        { id: 2, type: "perm", title: "第 2 題", prompt: "用數字 \\(1, 3, 4, 6, 8, 9\\) 組成一個沒有重複數字且<strong>大於 \\(4600\\)</strong> 的四位數，共有多少個？", label: "數目 = ", unit: "個", steps: "分類討論千位數字：<br>1. <strong>千位為 6、8 或 9</strong>（3 種）：其餘 3 位從餘下 5 個數字排列，有 \\(3 \\times P_3^5 = 3 \\times 60 = 180\\) 個。<br>2. <strong>千位為 4</strong>（1 種）：百位須大於或等於 6（即 6、8 或 9，3 種），十、個位從餘下 4 個數字選 2 個排列，有 \\(1 \\times 3 \\times P_2^4 = 3 \\times 12 = 36\\) 個。<br>總數 \\(= 180 + 36 = 216\\)。" },
+        { id: 3, type: "perm", title: "第 3 題", prompt: "7 名學生（包括志德和浩輝）排成一列。若志德和浩輝必須站在一起，且兩人均<strong>不能站在隊列的兩端</strong>，有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "把志德和浩輝捆綁為 1 個「二人組」，連同其餘 5 名學生共有 6 個排位單元。<br>1. 因為二人不能站在兩端，該「二人組」只能排在中間 4 個單元位置（第 2 至第 5 個單元），有 4 種選擇。<br>2. 兩人內部互換有 \\(2! = 2\\) 種。<br>3. 其餘 5 名學生在餘下 5 個位置全排列有 \\(5! = 120\\) 種。<br>總方法 \\(= 4 \\times 2 \\times 120 = 960\\)。" },
+        { id: 4, type: "perm", title: "第 4 題", prompt: "4 名男生與 4 名女生排成一列。若<strong>沒有任何兩名女生相鄰</strong>，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "使用「插空法」：<br>1. 先將 4 名男生排成一列，有 \\(4! = 24\\) 種方法。<br>2. 4 名男生左右及中間共產生 5 個空位（<code>_ 男 _ 男 _ 男 _ 男 _</code>）。<br>3. 將 4 名女生放入 5 個空位中，有 \\(P_4^5 = 120\\) 種方法。<br>總方法 \\(= 24 \\times 120 = 2880\\)。" },
+        { id: 5, type: "perm", title: "第 5 題", prompt: "8 名學生（包括文軒和詠詩）排成<strong>前後兩列，每列 4 人</strong>拍照。若文軒必須站在前排，而詠詩必須站在後排，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "1. 文軒在前排 4 個位置選 1 個：4 種。<br>2. 詠詩在後排 4 個位置選 1 個：4 種。<br>3. 其餘 6 名學生在剩下的 6 個位置全排列：\\(6! = 720\\) 種。<br>總方法 \\(= 4 \\times 4 \\times 720 = 11520\\)。" },
+        { id: 6, type: "perm", title: "第 6 題", prompt: "一個 5 位保安編碼由 2 個<strong>不同</strong>的大楷英文字母（A–Z）後接 3 個<strong>不同</strong>的數字（0–9）組成。有多少個編碼<strong>最少包含一個元音字母</strong>（A, E, I, O, U）<strong>及最少一個偶數數字</strong>（0, 2, 4, 6, 8）？", label: "編碼數目 = ", unit: "個", steps: "利用補集（排除法）計算：<br>1. <strong>2 個不同字母</strong>（共 26 個，其中 5 個元音、21 個輔音）：至少 1 個元音的排法 \\(= P_2^{26} - P_2^{21} = 650 - 420 = 230\\)。<br>2. <strong>3 個不同數字</strong>（共 10 個，其中 5 個偶數、5 個奇數）：至少 1 個偶數的排法 \\(= P_3^{10} - P_3^5 = 720 - 60 = 660\\)。<br>總編碼數 \\(= 230 \\times 660 = 151800\\)。" },
+        { id: 7, type: "comb", title: "第 7 題", prompt: "平面上有 10 個點，其中 <strong>4 個點在同一條直線上</strong>，其餘沒有任何 3 點共線。利用這些點作為頂點，共可組成多少個不同的三角形？", label: "三角形數目 = ", unit: "個", steps: "從 10 個點中任選 3 個點共有 \\(C_3^{10} = 120\\) 種選法，但當中 4 個共線點所選出的 3 點不能組成三角形（\\(C_3^4 = 4\\) 種）。<br>三角形數目 \\(= C_3^{10} - C_3^4 = 120 - 4 = 116\\)。" },
+        { id: 8, type: "comb", title: "第 8 題", prompt: "從一副 52 張撲克牌中抽出 5 張，有多少種組合包含<strong>最少 2 張「A」（Ace）</strong>？", label: "組合數目 = ", unit: "種", steps: "撲克牌中有 4 張 A 及 48 張非 A：<br>• 2 張 A：\\(C_2^4 \\times C_3^{48} = 6 \\times 17296 = 103776\\)<br>• 3 張 A：\\(C_3^4 \\times C_2^{48} = 4 \\times 1128 = 4512\\)<br>• 4 張 A：\\(C_4^4 \\times C_1^{48} = 1 \\times 48 = 48\\)<br>總組合 \\(= 103776 + 4512 + 48 = 108336\\)（或 \\(C_5^{52} - C_5^{48} - C_1^4 C_4^{48} = 108336\\)）。" },
+        { id: 9, type: "comb", title: "第 9 題", prompt: "從 7 名男生和 5 名女生中選出 5 人組成辯論隊。兩名男生亞歷克斯（Alex）與布萊恩（Brian）拒絕同隊。若辯論隊必須有<strong>最少 2 名女生</strong>，共有多少種組隊方法？", label: "方法數目 = ", unit: "種", steps: "1. 先計算<strong>最少 2 名女生</strong>（無男生理論衝突限制）的所有選法：<br>\\(C_2^5 C_3^7 + C_3^5 C_2^7 + C_4^5 C_1^7 + C_5^5 = 350 + 210 + 35 + 1 = 596\\)。<br>2. 減去<strong>兩人同時入選且最少 2 名女生</strong>的不合規情況（另選 3 人自 5 女及餘下 5 男）：<br>\\(C_2^5 C_1^5 + C_3^5 = 50 + 10 = 60\\)。<br>總方法 \\(= 596 - 60 = 536\\)。" },
+        { id: 10, type: "comb", title: "第 10 題", prompt: "在城市方格地圖中，俊彥由點 \\(A(0, 0)\\) 前往點 \\(B(6, 4)\\)，每次只可向東或向北走一格。若他<strong>必須經過</strong>十字路口 \\(P(2, 2)\\)，共有多少條不同的最短路線？", label: "路線數目 = ", unit: "條", steps: "將路線分為兩段：<br>1. 由 \\(A(0,0)\\) 到 \\(P(2,2)\\)：需向東 2 格、向北 2 格（共 4 步），有 \\(C_2^4 = 6\\) 條路線。<br>2. 由 \\(P(2,2)\\) 到 \\(B(6,4)\\)：需向東 4 格、向北 2 格（共 6 步），有 \\(C_2^6 = 15\\) 條路線。<br>總路線 \\(= 6 \\times 15 = 90\\)。" },
+        { id: 11, type: "comb", title: "第 11 題", prompt: "將 12 名學生平均分成 <strong>3 個沒有編號（相同）的小組</strong>進行研習，每組 4 人，共有多少種分組方法？", label: "分組數目 = ", unit: "種", steps: "由於 3 個小組沒有編號（順序無關），分組後需除以 \\(3!\\) 以消除重複計算：<br>\\(\\text{方法} = \\frac{C_4^{12} \\times C_4^8 \\times C_4^4}{3!} = \\frac{495 \\times 70 \\times 1}{6} = 5775\\)。" },
+        { id: 12, type: "comb", title: "第 12 題", prompt: "盒子 A 有 5 顆不同口味的朱古力，盒子 B 有 4 顆不同口味的糖果，盒子 C 有 3 塊不同口味的餅乾。現取出 4 件零食，若<strong>每個盒子中至少取出一件</strong>，共有多少種組合？", label: "組合數目 = ", unit: "種", steps: "4 件零食分配到 3 個盒子且每盒至少 1 件，數量組合只可能是 (2, 1, 1)、(1, 2, 1) 或 (1, 1, 2)：<br>• A 取 2 件：\\(C_2^5 \\times C_1^4 \\times C_1^3 = 10 \\times 4 \\times 3 = 120\\)<br>• B 取 2 件：\\(C_1^5 \\times C_2^4 \\times C_1^3 = 5 \\times 6 \\times 3 = 90\\)<br>• C 取 2 件：\\(C_1^5 \\times C_1^4 \\times C_2^3 = 5 \\times 4 \\times 3 = 60\\)<br>總組合 \\(= 120 + 90 + 60 = 270\\)。" },
+        { id: 13, type: "comb", title: "第 13 題", prompt: "從 8 名會計師和 6 名律師中選出 5 人組成委員會。若委員會中<strong>至多有 2 名律師</strong>，共有多少種組合？", label: "組合數目 = ", unit: "種", steps: "「至多 2 名律師」包括 0、1 或 2 名律師：<br>• 0 名律師、5 名會計師：\\(C_0^6 \\times C_5^8 = 1 \\times 56 = 56\\)<br>• 1 名律師、4 名會計師：\\(C_1^6 \\times C_4^8 = 6 \\times 70 = 420\\)<br>• 2 名律師、3 名會計師：\\(C_2^6 \\times C_3^8 = 15 \\times 56 = 840\\)<br>總組合 \\(= 56 + 420 + 840 = 1316\\)。" },
+        { id: 14, type: "mixed", title: "第 14 題", prompt: "從 6 名男生和 4 名女生中選出 4 人組成校園大使團，並從選出的 4 人中委任 <strong>1 名團長</strong>和 <strong>1 名副團長</strong>（其餘 2 人為普通隊員，職責相同）。若大使團必須包含<strong>恰好 2 名男生及 2 名女生</strong>，共有多少種委任方案？", label: "方案數目 = ", unit: "種", steps: "先選後排（部分排序）：<br>1. 選出 2 名男生及 2 名女生：\\(C_2^6 \\times C_2^4 = 15 \\times 6 = 90\\) 種選法。<br>2. 從選出的 4 人中選取 2 人分別擔任團長及副團長：\\(P_2^4 = 4 \\times 3 = 12\\) 種。<br>總方案 \\(= 90 \\times 12 = 1080\\)。" },
+        { id: 15, type: "mixed", title: "第 15 題", prompt: "從 6 名男生和 5 名女生中選出 3 名男生和 2 名女生組成 5 人學生會，並分別擔任 5 個<strong>不同職位</strong>（主席、副主席、文書、財政、公關）。共有多少種組成方法？", label: "方法數目 = ", unit: "種", steps: "1. 先選出 3 名男生和 2 名女生：\\(C_3^6 \\times C_2^5 = 20 \\times 10 = 200\\) 種組合。<br>2. 將這 5 人分配到 5 個不同職位：\\(5! = 120\\) 種。<br>總方法 \\(= 200 \\times 120 = 24000\\)。" },
+        { id: 16, type: "mixed", title: "第 16 題", prompt: "從 5 名男生和 4 名女生中選出 3 名男生和 2 名女生，並將這 5 人排成一列拍照。若<strong>選出的 2 名女生必須相鄰而排</strong>，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "1. 選出 3 名男生及 2 名女生：\\(C_3^5 \\times C_2^4 = 10 \\times 6 = 60\\) 種。<br>2. 將 2 名女生捆綁為 1 單元，連同 3 名男生共 4 個單元全排列，並計入女生內部互換：\\(4! \\times 2! = 24 \\times 2 = 48\\) 種。<br>總排列 \\(= 60 \\times 48 = 2880\\)。" },
+        { id: 17, type: "mixed", title: "第 17 題", prompt: "書架上有 6 本不同的數學書和 4 本不同的英文書。現選出 3 本數學書和 2 本英文書排成一列，若<strong>這 2 本英文書不能相鄰</strong>，共有多少種排法？", label: "排法數目 = ", unit: "種", steps: "1. 先選書：\\(C_3^6 \\times C_2^4 = 20 \\times 6 = 120\\) 種。<br>2. 先排 3 本數學書：\\(3! = 6\\) 種，產生 4 個空位（<code>_ 數 _ 數 _ 數 _</code>）。<br>3. 將 2 本英文書插入 4 個空位中：\\(P_2^4 = 12\\) 種。<br>總排法 \\(= 120 \\times 6 \\times 12 = 8640\\)。" },
+        { id: 18, type: "mixed", title: "第 18 題", prompt: "從 6 名男士和 5 名女士中委任 4 人分別擔任 4 個不同職位（主席、副主席、文書、財政）。若<strong>主席必須是女士</strong>，且整個 4 人委員會須包含<strong>最少 2 名男士</strong>，共有多少種分配方法？", label: "方法數目 = ", unit: "種", steps: "1. 先委任主席（必須是女士）：有 5 種選擇（餘下 6 男 4 女）。<br>2. 餘下 3 個職位須包含最少 2 名男士：<br>• 2 男 1 女：\\(C_2^6 \\times C_1^4 \\times 3! = 15 \\times 4 \\times 6 = 360\\)<br>• 3 男 0 女：\\(C_3^6 \\times 3! = 20 \\times 6 = 120\\)<br>餘下 3 職位共 \\(360 + 120 = 480\\) 種。<br>總方法 \\(= 5 \\times 480 = 2400\\)。" },
+        { id: 19, type: "mixed", title: "第 19 題", prompt: "由數字 \\(1, 2, 3, 4, 5, 6, 7\\) 中選出五個<strong>不重複</strong>的數字組成一個五位數。若該五位數必須包含<strong>恰好兩個偶數數字</strong>，且這<strong>兩個偶數數字必須相鄰</strong>，共有多少個這樣的五位數？", label: "五位數數目 = ", unit: "個", steps: "偶數有 {2, 4, 6}（3 個），奇數有 {1, 3, 5, 7}（4 個）：<br>1. 選出 2 個偶數與 3 個奇數：\\(C_2^3 \\times C_3^4 = 3 \\times 4 = 12\\) 種。<br>2. 將 2 個偶數捆綁為 1 單元，連同 3 個奇數共 4 個單元全排列，乘以偶數內部排列：\\(4! \\times 2! = 48\\) 種。<br>總數 \\(= 12 \\times 48 = 576\\)。" },
+        { id: 20, type: "mixed", title: "第 20 題", prompt: "將 7 名不同的義工分配到兩個不同的社區中心（中心 X 和中心 Y）。若<strong>每個中心必須最少分得 2 名義工</strong>，共有多少種分配方案？", label: "方案數目 = ", unit: "種", steps: "每位義工有 2 個去向（共 \\(2^7 = 128\\) 種），減去其中一個中心分得 0 人或 1 人的情況：<br>• 中心 X 得 0 或 1 人：\\(C_0^7 + C_1^7 = 1 + 7 = 8\\)<br>• 中心 Y 得 0 或 1 人：\\(C_0^7 + C_1^7 = 1 + 7 = 8\\)<br>總方案 \\(= 128 - 8 - 8 = 112\\)（或 \\(C_2^7 + C_3^7 + C_4^7 + C_5^7 = 21+35+35+21 = 112\\)）。" }
+      ],
+      structQ: [
+        {
+          id: 21, type: "perm", title: "第 21 題：頒獎台合照排列",
+          scenario: "情境：在學校頒獎典禮上，<strong>5 名學生</strong>和 <strong>3 名老師</strong>（共 8 人）上台排成一列合照。",
+          parts: [
+            { id: "21a", prompt: "(a) 若沒有任何限制，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "8 名不同人士全排列：\\(8! = 40320\\)。" },
+            { id: "21b", prompt: "(b) 若 3 名老師必須站在一起，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "將 3 名老師捆綁為 1 單元，連同 5 名學生共 6 單元全排列，再乘以 3 名老師內部排列：\\(6! \\times 3! = 720 \\times 6 = 4320\\)。" },
+            { id: "21c", prompt: "(c) 若沒有任何兩名老師相鄰，<strong>而且</strong>隊列的兩端必須都是學生，共有多少種排列方法？", label: "方法數目 = ", unit: "種", steps: "1. 先排 5 名學生：\\(5! = 120\\) 種。<br>2. 因兩端必須是學生，老師只能插入學生<strong>之間</strong>的 4 個內部空位（<code>學 _ 學 _ 學 _ 學 _ 學</code>）：\\(P_3^4 = 24\\) 種。<br>總方法 \\(= 120 \\times 24 = 2880\\)。" }
+          ]
+        },
+        {
+          id: 22, type: "perm", title: "第 22 題：四位數組成條件分析",
+          scenario: "情境：使用數字 \\(0, 1, 2, 3, 5, 6, 8\\) 組成一個沒有重複數字的<strong>四位數</strong>（首位數字不能為 0）。",
+          parts: [
+            { id: "22a", prompt: "(a) 共可組成多少個不同的四位數？", label: "數目 = ", unit: "個", steps: "千位不能是 0（6 種選擇），其餘三位從餘下 6 個數字選 3 個排列：\\(6 \\times P_3^6 = 6 \\times 6 \\times 5 \\times 4 = 720\\)。" },
+            { id: "22b", prompt: "(b) 當中有多少個是 <strong>5 的倍數</strong>？", label: "數目 = ", unit: "個", steps: "• 個位為 0：千、百、十位從餘下 6 個數字選 3 個：\\(P_3^6 = 120\\)。<br>• 個位為 5：千位不能為 0 及 5（5 種），中間兩位從餘下 5 個數字選 2 個：\\(5 \\times P_2^5 = 5 \\times 20 = 100\\)。<br>總數 \\(= 120 + 100 = 220\\)。" },
+            { id: "22c", prompt: "(c) 當中有多少個既是<strong>奇數</strong>又<strong>大於 3000</strong>？", label: "數目 = ", unit: "個", steps: "奇數有 {1, 3, 5}，大於 3000 的千位為 {3, 5, 6, 8}：<br>• 千位為 6 或 8（2 種）：個位可選 {1, 3, 5}（3 種），中間兩位 \\(P_2^5 = 20\\)，得 \\(2 \\times 3 \\times 20 = 120\\)。<br>• 千位為 3 或 5（2 種）：個位餘下 2 個奇數可選（2 種），中間兩位 \\(P_2^5 = 20\\)，得 \\(2 \\times 2 \\times 20 = 80\\)。<br>總數 \\(= 120 + 80 = 200\\)。" }
+          ]
+        },
+        {
+          id: 23, type: "comb", title: "第 23 題：醫療救援隊選拔",
+          scenario: "情境：某慈善機構有 <strong>8 名醫生</strong>和 <strong>6 名護士</strong>，現須從這 14 人中選出 <strong>5 人</strong>組成醫療救援隊。",
+          parts: [
+            { id: "23a", prompt: "(a) 若沒有任何限制，共有多少種組隊方法？", label: "方法數目 = ", unit: "種", steps: "從 14 人中任選 5 人：\\(C_5^{14} = 2002\\)。" },
+            { id: "23b", prompt: "(b) 若救援隊必須由<strong>恰好 3 名醫生及 2 名護士</strong>組成，共有多少種組隊方法？", label: "方法數目 = ", unit: "種", steps: "\\(C_3^8 \\times C_2^6 = 56 \\times 15 = 840\\)。" },
+            { id: "23c", prompt: "(c) 若救援隊必須包含<strong>最少 2 名醫生及最少 2 名護士</strong>，且陳醫生和李醫生二人之中<strong>最少有一人必須入選</strong>，共有多少種組隊方法？", label: "方法數目 = ", unit: "種", steps: "1. 最少 2 醫 2 護的組合只有 (3醫2護) 或 (2醫3護)：\\(C_3^8 C_2^6 + C_2^8 C_3^6 = 840 + 560 = 1400\\)。<br>2. 減去陳、李二人均落選的情況（醫生僅從餘下 6 名中選）：\\(C_3^6 C_2^6 + C_2^6 C_3^6 = 300 + 300 = 600\\)。<br>總方法 \\(= 1400 - 600 = 800\\)。" }
+          ]
+        },
+        {
+          id: 24, type: "comb", title: "第 24 題：撲克牌組合計算",
+          scenario: "情境：從一副 <strong>52 張撲克牌</strong>（4 種花色各 13 張；紅心 ♥ 與階磚 ♦ 為紅色，葵扇 ♠ 與梅花 ♣ 為黑色）中隨機抽出 <strong>5 張牌</strong>。",
+          parts: [
+            { id: "24a", prompt: "(a) 抽出<strong>恰好 3 張紅心牌和 2 張葵扇牌</strong>的方法有多少種？", label: "方法數目 = ", unit: "種", steps: "\\(C_3^{13} \\times C_2^{13} = 286 \\times 78 = 22308\\)。" },
+            { id: "24b", prompt: "(b) 抽出<strong>最少 4 張黑色牌</strong>的方法有多少種？", label: "方法數目 = ", unit: "種", steps: "黑色牌 26 張、紅色牌 26 張：<br>• 4 黑 1 紅：\\(C_4^{26} \\times C_1^{26} = 14950 \\times 26 = 388700\\)<br>• 5 黑 0 紅：\\(C_5^{26} = 65780\\)<br>總數 \\(= 388700 + 65780 = 454480\\)。" },
+            { id: "24c", prompt: "(c) 抽出的 5 張牌中<strong>包含全部 4 種花色</strong>（每種花色最少一張）的方法有多少種？", label: "方法數目 = ", unit: "種", steps: "5 張牌包含 4 種花色，必定是一種花色佔 2 張，其餘三種花色各佔 1 張：<br>1. 選擇佔 2 張的花色：\\(C_1^4 = 4\\) 種。<br>2. 從該花色選 2 張：\\(C_2^{13} = 78\\)。<br>3. 從其餘 3 種花色各選 1 張：\\((C_1^{13})^3 = 13^3 = 2197\\)。<br>總數 \\(= 4 \\times 78 \\times 2197 = 685464\\)。" }
+          ]
+        },
+        {
+          id: 25, type: "mixed", title: "第 25 題：大學學會籌委與座位安排",
+          scenario: "情境：某大學學會共有 <strong>7 名男會員</strong>和 <strong>5 名女會員</strong>（合共 12 人）。",
+          parts: [
+            { id: "25a", prompt: "(a) 若選出 4 人組成<strong>職責相同</strong>的籌委小組，共有多少種組合？", label: "組合數目 = ", unit: "種", steps: "職責相同（無需排序）：\\(C_4^{12} = 495\\)。" },
+            { id: "25b", prompt: "(b) 若選出 4 人擔任 4 個<strong>不同職位</strong>（會長、副會長、文書、財政），且會長與副會長必須是<strong>一男一女</strong>，共有多少種委任方法？", label: "方法數目 = ", unit: "種", steps: "1. 會長與副會長為一男一女（男女互換有 2 種次序）：\\(2 \\times C_1^7 \\times C_1^5 = 70\\) 種。<br>2. 文書與財政從餘下 10 人中選出並排列：\\(P_2^{10} = 10 \\times 9 = 90\\) 種。<br>總方法 \\(= 70 \\times 90 = 6300\\)。" },
+            { id: "25c", prompt: "(c) 若從 12 人中選出 4 人（必須包含<strong>最少 1 名男會員及最少 1 名女會員</strong>），並將這 4 人排成一列就座，使得<strong>所有選出的女會員必須坐在一起</strong>，共有多少種安排方法？", label: "方法數目 = ", unit: "種", steps: "分類計算：<br>• 3 男 1 女：\\(C_3^7 C_1^5 \\times 4! = 35 \\times 5 \\times 24 = 4200\\)<br>• 2 男 2 女（女生捆綁）：\\(C_2^7 C_2^5 \\times 3! \\times 2! = 21 \\times 10 \\times 6 \\times 2 = 2520\\)<br>• 1 男 3 女（女生捆綁）：\\(C_1^7 C_3^5 \\times 2! \\times 3! = 7 \\times 10 \\times 2 \\times 6 = 840\\)<br>總方法 \\(= 4200 + 2520 + 840 = 7560\\)。" }
+          ]
+        },
+        {
+          id: 26, type: "mixed", title: "第 26 題：遊客分房與觀光巴士座位",
+          scenario: "情境：<strong>8 名遊客</strong>（各不相同）結伴旅行，需要分配酒店房間和觀光巴士。",
+          parts: [
+            { id: "26a", prompt: "(a) 在酒店，他們平均住進 <strong>2 間沒有編號（相同）的房間</strong>，每間 4 人。共有多少種分房方法？", label: "方法數目 = ", unit: "種", steps: "平均分成 2 個相同房間，須除以 \\(2!\\)：\\(\\frac{C_4^8 \\times C_4^4}{2!} = \\frac{70}{2} = 35\\)。" },
+            { id: "26b", prompt: "(b) 觀光時，他們分乘 <strong>A 車</strong>（5 個座位）和 <strong>B 車</strong>（3 個座位），不考慮車內座位次序，共有多少種分車方法？", label: "方法數目 = ", unit: "種", steps: "兩輛車不同，選出 5 人乘 A 車即可：\\(C_5^8 = 56\\)。" },
+            { id: "26c", prompt: "(c) 承 (b) 題的兩車分配，A 車上有一排 5 個座位。若<strong>湯姆（Tom）和傑瑞（Jerry）同時被分到 A 車時，兩人不能相鄰而坐</strong>，問分車並同時安排 A 車 5 人座位的總方法有多少種？", label: "總方法 = ", unit: "種", steps: "1. 無限制時，分車並安排 A 車座位共有 \\(C_5^8 \\times 5! = 56 \\times 120 = 6720\\) 種。<br>2. 減去湯姆和傑瑞<strong>同時在 A 車且相鄰</strong>的不合規情況：另選 3 人入 A 車有 \\(C_3^6 = 20\\) 種，A 車排位（捆綁兩人）有 \\(4! \\times 2! = 48\\) 種，共 \\(20 \\times 48 = 960\\) 種。<br>有效總方法 \\(= 6720 - 960 = 5760\\)。" }
+          ]
+        },
+        {
+          id: 27, type: "mixed", title: "第 27 題：6 位字元密碼安全強度",
+          scenario: "情境：某系統要求用戶使用大楷英文字母（A–Z，共 26 個）及數字（0–9，共 10 個）共 36 個字元，設定一個 <strong>6 位字元密碼</strong>。",
+          parts: [
+            { id: "27a", prompt: "(a) 若字元<strong>不可重複</strong>，且密碼必須由 <strong>2 個英文字母後接 4 個數字</strong>組成，共有多少個不同的密碼？", label: "密碼數目 = ", unit: "個", steps: "\\(P_2^{26} \\times P_4^{10} = (26 \\times 25) \\times (10 \\times 9 \\times 8 \\times 7) = 650 \\times 5040 = 3276000\\)。" },
+            { id: "27b", prompt: "(b) 若字元<strong>可以重複</strong>，且字母和數字位置不限，有多少個 6 位密碼<strong>最少包含一個數字</strong>？", label: "密碼數目 = ", unit: "個", steps: "全部 6 位密碼數 \\(= 36^6 = 2176782336\\)，完全不含數字（全字母）密碼數 \\(= 26^6 = 308915776\\)。<br>最少含一個數字 \\(= 36^6 - 26^6 = 1867866560\\)。" },
+            { id: "27c", prompt: "(c) 若字元<strong>不可重複</strong>，有多少個 6 位密碼包含<strong>恰好 2 個英文字母和 4 個數字</strong>（<strong>次序不限</strong>）？", label: "密碼數目 = ", unit: "個", steps: "1. 從 6 個位置中選出 2 個放字母（餘下 4 個放數字）：\\(C_2^6 = 15\\) 種。<br>2. 填入字母和數字：\\(P_2^{26} \\times P_4^{10} = 3276000\\)。<br>總密碼數 \\(= 15 \\times 3276000 = 49140000\\)。" }
+          ]
+        },
+        {
+          id: 28, type: "comb", title: "第 28 題：平行線上的點與幾何圖形",
+          scenario: "情境：平面上有兩條平行直線 \\(L_1\\) 與 \\(L_2\\)。直線 \\(L_1\\) 上有 <strong>6 個不同的點</strong>，直線 \\(L_2\\) 上有 <strong>5 個不同的點</strong>（合共 11 個點）。",
+          parts: [
+            { id: "28a", prompt: "(a) 通過這 11 個點中的<strong>最少 2 個點</strong>，共可繪畫多少條不同的直線？", label: "直線數目 = ", unit: "條", steps: "• 直線 \\(L_1\\) 本身（1 條）及直線 \\(L_2\\) 本身（1 條）。<br>• 從 \\(L_1\\) 選 1 點連接 \\(L_2\\) 選 1 點的跨線直線：\\(6 \\times 5 = 30\\) 條。<br>總直線數 \\(= 1 + 1 + 30 = 32\\)（或 \\(C_2^{11} - C_2^6 - C_2^5 + 2 = 32\\)）。" },
+            { id: "28b", prompt: "(b) 利用這 11 個點作為頂點，共可組成多少個不同的<strong>三角形</strong>？", label: "三角形數目 = ", unit: "個", steps: "減去三點同在 \\(L_1\\) 或 \\(L_2\\) 的情況：<br>\\(C_3^{11} - C_3^6 - C_3^5 = 165 - 20 - 10 = 135\\)（或 \\(C_2^6 C_1^5 + C_1^6 C_2^5 = 75 + 60 = 135\\)）。" },
+            { id: "28c", prompt: "(c) 利用這 11 個點作為頂點，共可組成多少個不同的<strong>四邊形</strong>？", label: "四邊形數目 = ", unit: "個", steps: "四邊形的 4 個頂點不能有 3 個或以上共線，因此必須從 \\(L_1\\) 選 2 點及從 \\(L_2\\) 選 2 點：<br>\\(C_2^6 \\times C_2^5 = 15 \\times 10 = 150\\)。" }
+          ]
+        },
+        {
+          id: 29, type: "comb", title: "第 29 題：城市街道封路與最短路線",
+          scenario: "情境：在城市街道平面圖上，文強由點 \\(A(0, 0)\\) 步行至點 \\(B(5, 4)\\)，每次只可選擇<strong>向東</strong>（右）或<strong>向北</strong>（上）前行。",
+          parts: [
+            { id: "29a", prompt: "(a) 若沒有任何限制，共有多少條不同的最短路線？", label: "路線數目 = ", unit: "條", steps: "共須向東 5 步、向北 4 步（合共 9 步）：\\(C_4^9 = 126\\)。" },
+            { id: "29b", prompt: "(b) 若十字路口 \\(C(2, 2)\\) 因道路工程封閉（不能經過 \\(C\\)），共有多少條有效的最短路線？", label: "路線數目 = ", unit: "條", steps: "經過 \\(C(2,2)\\) 的路線數 \\(= C_2^4 \\times C_2^5 = 6 \\times 10 = 60\\)。<br>有效路線 \\(= 126 - 60 = 66\\)。" },
+            { id: "29c", prompt: "(c) 若十字路口 \\(C(2, 2)\\) <strong>和</strong> \\(D(3, 3)\\) <strong>同時封閉</strong>，共有多少條有效的最短路線？", label: "路線數目 = ", unit: "條", steps: "運用容斥原理：<br>• 經過 \\(C\\)：60 條。<br>• 經過 \\(D(3,3)\\)：\\(C_3^6 \\times C_1^3 = 20 \\times 3 = 60\\) 條。<br>• 同時經過 \\(C\\) 和 \\(D\\)：\\(C_2^4 \\times C_1^2 \\times C_1^3 = 6 \\times 2 \\times 3 = 36\\) 條。<br>經 \\(C\\) 或 \\(D\\) \\(= 60 + 60 - 36 = 84\\)。<br>有效路線 \\(= 126 - 84 = 42\\)。" }
+          ]
+        },
+        {
+          id: 30, type: "mixed", title: "第 30 題：足球隊正選陣容與十二碼順序列",
+          scenario: "情境：一支足球隊共有 <strong>2 名守門員</strong>、<strong>6 名後衛</strong>、<strong>6 名中場</strong>及 <strong>4 名前鋒</strong>（合共 18 名球員）。",
+          parts: [
+            { id: "30a", prompt: "(a) 教練須選出 11 名正選球員，包括 <strong>1 名守門員、4 名後衛、4 名中場及 2 名前鋒</strong>。共有多少種正選陣容的選法？", label: "選法數目 = ", unit: "種", steps: "\\(C_1^2 \\times C_4^6 \\times C_4^6 \\times C_2^4 = 2 \\times 15 \\times 15 \\times 6 = 2700\\)。" },
+            { id: "30b", prompt: "(b) 教練按 (a) 題的規則選出 11 名正選球員後，再從這 11 人中委任 <strong>1 名隊長</strong>及 <strong>1 名副隊長</strong>（不可由同一人兼任），且<strong>守門員不能擔任隊長</strong>。共有多少種「正選陣容連正副隊長」的總組合方法？", label: "總組合 = ", unit: "種", steps: "1. 正選陣容有 2700 種。<br>2. 隊長可從 10 名非守門員中任選 1 人（10 種），副隊長可從餘下 10 名正選球員（包括守門員）中任選 1 人（10 種）。<br>總組合 \\(= 2700 \\times 10 \\times 10 = 270000\\)。" },
+            { id: "30c", prompt: "(c) 若教練改從<strong>全部 18 名球員</strong>中選出 <strong>5 人</strong>按順序（第 1 輪至第 5 輪）主射十二碼。若<strong>不選取任何守門員</strong>，<strong>第 1 輪必須由前鋒主射</strong>，且<strong>第 5 輪必須由前鋒或中場主射</strong>，共有多少種十二碼主射順序？", label: "順序數目 = ", unit: "種", steps: "不用守門員，可用球員共 16 名（4 前鋒、6 中場、6 後衛）：<br>1. 第 1 輪（必須是前鋒）：4 種。<br>2. 第 5 輪（餘下 3 名前鋒或 6 名中場，共 9 人）：9 種。<br>3. 中間第 2、3、4 輪（從餘下 14 人中選 3 人排列）：\\(P_3^{14} = 14 \\times 13 \\times 12 = 2184\\) 種。<br>總順序 \\(= 4 \\times 9 \\times 2184 = 78624\\)。" }
+          ]
+        }
+      ]
+    },
+
+    en: {
+      title: "Permutation & Combination Revision",
+      subtitle: "Medium to Challenging Permutation, Combination & Mixed Problems (50 Scorables)",
+      topicTag: "Topic: Permutation & Combination Revision",
+      langLabel: "Select Language / 選擇語言",
+      modeLabel: "Select Mode / 選擇模式",
+      modeQuizTitle: "測驗模式 (Quiz Mode)",
+      modeQuizSub: "All feedback and solutions stay hidden until final submission",
+      modeExTitle: "練習模式 (Exercise Mode)",
+      modeExSub: "Submit individually for instant feedback and step-by-step solutions",
+      guideTitle: "🧮 Expression Input Guide / 算式輸入指南",
+      guideNotes: "1. Enter either a <strong>direct number</strong> (e.g. <code>156</code>) OR a <strong>mathematical expression</strong> (e.g. <code>3C2 4P4</code>, <code>10C3 - 4C3</code>, <code>4 * 2! * 5!</code>).<br>2. <strong>Do NOT type <code>=</code> or units</strong> (e.g. do not type <code>= 156</code> or <code>156 ways</code>).",
+      quizGuideSummary: "🧮 Expression Input Guide / 算式輸入指南 (Click to expand/collapse)",
+      startBtn: "Start Exercise ➔",
+      badgeQuiz: "Quiz Mode",
+      badgeExercise: "Exercise Mode",
+      progressLabel: "Progress",
+      answeredText: "answered",
+      timeLabel: "Time",
+      secLabel: "s",
+      sec1Heading: "📌 Section 1: Short-Answer Questions (Q1–Q20, 20 marks)",
+      sec2Heading: "🧩 Section 2: Structural Multi-Part Questions (Q21–Q30, 30 marks)",
+      submitSingle: "Submit",
+      finishQuizBtn: "Complete Quiz & Get Grade",
+      finishExBtn: "Complete Exercise & View Grade",
+      placeholderText: "Enter your answer",
+      correct: "✓ Correct! (+1 mark)",
+      incorrect: "✗ Incorrect.",
+      stepsLabel: "Step-by-Step Solution:",
+      restartBtn: "Restart Quiz 🔄",
+      scoreSummaryLabel: "Final Score",
+      timeUsedLabel: "Time Taken",
+      grades: { good: "Good", nice: "Nice", ok: "OK", tryAgain: "Try Again" },
+      types: { perm: "Permutation", comb: "Combination", mixed: "Mixed" },
+      shortQ: [
+        { id: 1, type: "perm", title: "Question 1", prompt: "Using the digits \\(0, 2, 3, 5, 7, 8\\) without repetition, how many 4-digit <strong>even numbers</strong> can be formed?", label: "Count = ", unit: "", steps: "Consider two cases for the units digit:<br>1. <strong>Ends in 0</strong>: 3 remaining positions filled from 5 digits: \\(P_3^5 = 5 \\times 4 \\times 3 = 60\\).<br>2. <strong>Ends in 2 or 8</strong> (2 choices): thousands digit cannot be 0 or the units digit (4 choices), middle two from 4 remaining digits (\\(P_2^4 = 12\\)): \\(2 \\times 4 \\times 12 = 96\\).<br>Total \\(= 60 + 96 = 156\\)." },
+        { id: 2, type: "perm", title: "Question 2", prompt: "Using the digits \\(1, 3, 4, 6, 8, 9\\) without repetition, how many 4-digit numbers <strong>greater than \\(4600\\)</strong> can be formed?", label: "Count = ", unit: "", steps: "Consider the thousands digit:<br>1. <strong>Thousands digit is 6, 8, or 9</strong> (3 choices): remaining 3 digits from 5 choices: \\(3 \\times P_3^5 = 3 \\times 60 = 180\\).<br>2. <strong>Thousands digit is 4</strong> (1 choice): hundreds digit must be 6, 8, or 9 (3 choices), last two digits from 4 remaining choices: \\(1 \\times 3 \\times P_2^4 = 3 \\times 12 = 36\\).<br>Total \\(= 180 + 36 = 216\\)." },
+        { id: 3, type: "perm", title: "Question 3", prompt: "7 students (including Amy and Ben) line up in a row. If Amy and Ben must stand next to each other, and neither can stand at either end, how many arrangements are there?", label: "Ways = ", unit: "", steps: "Group Amy and Ben into 1 block. Together with the other 5 students, there are 6 units in total.<br>1. Since neither can be at either end, the block must occupy one of the 4 interior unit slots (positions 2 to 5): 4 choices.<br>2. Internal order of Amy and Ben: \\(2! = 2\\).<br>3. Arrange the other 5 students: \\(5! = 120\\).<br>Total \\(= 4 \\times 2 \\times 120 = 960\\)." },
+        { id: 4, type: "perm", title: "Question 4", prompt: "4 boys and 4 girls stand in a row. If <strong>no two girls stand next to each other</strong>, how many arrangements are there?", label: "Ways = ", unit: "", steps: "Use the gap method:<br>1. Arrange the 4 boys: \\(4! = 24\\).<br>2. This creates 5 gaps (<code>_ B _ B _ B _ B _</code>).<br>3. Place the 4 girls into 4 of the 5 gaps: \\(P_4^5 = 120\\).<br>Total \\(= 24 \\times 120 = 2880\\)." },
+        { id: 5, type: "perm", title: "Question 5", prompt: "8 students (including Vincent and Wendy) line up in <strong>2 rows of 4</strong> for a photo. If Vincent must stand in the front row and Wendy in the back row, how many arrangements are there?", label: "Ways = ", unit: "", steps: "1. Choose Vincent's spot in the front row: 4 ways.<br>2. Choose Wendy's spot in the back row: 4 ways.<br>3. Arrange the remaining 6 students in the 6 remaining spots: \\(6! = 720\\).<br>Total \\(= 4 \\times 4 \\times 720 = 11520\\)." },
+        { id: 6, type: "perm", title: "Question 6", prompt: "A 5-character security code has 2 different uppercase letters (A–Z) followed by 3 different digits (0–9). How many codes contain <strong>at least one vowel</strong> (A, E, I, O, U) <strong>and at least one even digit</strong> (0, 2, 4, 6, 8)?", label: "Codes = ", unit: "", steps: "Use complements:<br>1. <strong>2 different letters</strong> (5 vowels, 21 consonants) with at least 1 vowel: \\(P_2^{26} - P_2^{21} = 650 - 420 = 230\\).<br>2. <strong>3 different digits</strong> (5 even, 5 odd) with at least 1 even digit: \\(P_3^{10} - P_3^5 = 720 - 60 = 660\\).<br>Total \\(= 230 \\times 660 = 151800\\)." },
+        { id: 7, type: "comb", title: "Question 7", prompt: "There are 10 points on a plane, of which <strong>4 lie on a straight line</strong> and no other 3 points are collinear. How many triangles can be formed using these points as vertices?", label: "Triangles = ", unit: "", steps: "Subtract collinear triples from all 3-point selections:<br>\\(C_3^{10} - C_3^4 = 120 - 4 = 116\\)." },
+        { id: 8, type: "comb", title: "Question 8", prompt: "From a standard 52-card deck, 5 cards are drawn. How many combinations contain <strong>at least 2 Aces</strong>?", label: "Hands = ", unit: "", steps: "There are 4 Aces and 48 non-Aces:<br>• 2 Aces: \\(C_2^4 \\times C_3^{48} = 6 \\times 17296 = 103776\\)<br>• 3 Aces: \\(C_3^4 \\times C_2^{48} = 4 \\times 1128 = 4512\\)<br>• 4 Aces: \\(C_4^4 \\times C_1^{48} = 1 \\times 48 = 48\\)<br>Total \\(= 103776 + 4512 + 48 = 108336\\)." },
+        { id: 9, type: "comb", title: "Question 9", prompt: "A 5-member debate team is chosen from 7 boys and 5 girls. Two boys, Alex and Brian, refuse to be on the same team. If the team must have <strong>at least 2 girls</strong>, how many ways can it be formed?", label: "Ways = ", unit: "", steps: "1. Total teams with at least 2 girls (no Alex/Brian constraint):<br>\\(C_2^5 C_3^7 + C_3^5 C_2^7 + C_4^5 C_1^7 + C_5^5 = 350 + 210 + 35 + 1 = 596\\).<br>2. Subtract invalid teams containing both Alex &amp; Brian (3 more from 5 girls and 5 other boys, at least 2 girls):<br>\\(C_2^5 C_1^5 + C_3^5 = 50 + 10 = 60\\).<br>Total \\(= 596 - 60 = 536\\)." },
+        { id: 10, type: "comb", title: "Question 10", prompt: "On a city grid, Jason walks from \\(A(0, 0)\\) to \\(B(6, 4)\\) moving only East or North. If he <strong>must pass through</strong> \\(P(2, 2)\\), how many shortest paths are there?", label: "Paths = ", unit: "", steps: "Split into two segments:<br>1. \\(A(0,0) \\to P(2,2)\\): 2E, 2N \\(\\implies C_2^4 = 6\\).<br>2. \\(P(2,2) \\to B(6,4)\\): 4E, 2N \\(\\implies C_2^6 = 15\\).<br>Total \\(= 6 \\times 15 = 90\\)." },
+        { id: 11, type: "comb", title: "Question 11", prompt: "12 students are divided equally into <strong>3 unlabeled study groups</strong> of 4 students each. How many ways can this be done?", label: "Ways = ", unit: "", steps: "Since the 3 groups are unlabeled (identical), divide by \\(3!\\) to remove group ordering:<br>\\(\\frac{C_4^{12} \\times C_4^8 \\times C_4^4}{3!} = \\frac{495 \\times 70 \\times 1}{6} = 5775\\)." },
+        { id: 12, type: "comb", title: "Question 12", prompt: "Box A has 5 distinct chocolates, Box B has 4 distinct candies, and Box C has 3 distinct biscuits. How many ways can 4 snacks be chosen with <strong>at least 1 from each box</strong>?", label: "Ways = ", unit: "", steps: "The counts across (A, B, C) must be (2,1,1), (1,2,1), or (1,1,2):<br>• (2,1,1): \\(C_2^5 C_1^4 C_1^3 = 10 \\times 4 \\times 3 = 120\\)<br>• (1,2,1): \\(C_1^5 C_2^4 C_1^3 = 5 \\times 6 \\times 3 = 90\\)<br>• (1,1,2): \\(C_1^5 C_1^4 C_2^3 = 5 \\times 4 \\times 3 = 60\\)<br>Total \\(= 120 + 90 + 60 = 270\\)." },
+        { id: 13, type: "comb", title: "Question 13", prompt: "From 8 accountants and 6 lawyers, a 5-person committee is formed. How many committees contain <strong>at most 2 lawyers</strong>?", label: "Committees = ", unit: "", steps: "Sum the cases for 0, 1, or 2 lawyers:<br>• 0L, 5A: \\(C_0^6 C_5^8 = 1 \\times 56 = 56\\)<br>• 1L, 4A: \\(C_1^6 C_4^8 = 6 \\times 70 = 420\\)<br>• 2L, 3A: \\(C_2^6 C_3^8 = 15 \\times 56 = 840\\)<br>Total \\(= 56 + 420 + 840 = 1316\\)." },
+        { id: 14, type: "mixed", title: "Question 14", prompt: "From 6 boys and 4 girls, 4 students are selected for a campus ambassador team, and from these 4 students, <strong>1 Captain</strong> and <strong>1 Vice-Captain</strong> are appointed (the remaining 2 are general members with identical duties). If the team must contain <strong>exactly 2 boys and 2 girls</strong>, how many appointment plans are there?", label: "Plans = ", unit: "", steps: "Select first, then assign ordered leadership roles:<br>1. Select 2 boys and 2 girls: \\(C_2^6 \\times C_2^4 = 15 \\times 6 = 90\\).<br>2. Appoint Captain and Vice-Captain from the 4 chosen students: \\(P_2^4 = 4 \\times 3 = 12\\).<br>Total \\(= 90 \\times 12 = 1080\\)." },
+        { id: 15, type: "mixed", title: "Question 15", prompt: "From 6 boys and 5 girls, 3 boys and 2 girls are chosen to form a 5-person council with 5 <strong>distinct roles</strong> (President, VP, Secretary, Treasurer, PR). How many councils can be formed?", label: "Councils = ", unit: "", steps: "1. Select 3 boys and 2 girls: \\(C_3^6 \\times C_2^5 = 20 \\times 10 = 200\\).<br>2. Assign the 5 members to 5 distinct roles: \\(5! = 120\\).<br>Total \\(= 200 \\times 120 = 24000\\)." },
+        { id: 16, type: "mixed", title: "Question 16", prompt: "From 5 boys and 4 girls, 3 boys and 2 girls are selected and arranged in a row. If the <strong>2 selected girls must stand next to each other</strong>, how many arrangements are there?", label: "Ways = ", unit: "", steps: "1. Select 3 boys and 2 girls: \\(C_3^5 \\times C_2^4 = 10 \\times 6 = 60\\).<br>2. Bundle the 2 girls into 1 block; arrange 4 units and internal order: \\(4! \\times 2! = 24 \\times 2 = 48\\).<br>Total \\(= 60 \\times 48 = 2880\\)." },
+        { id: 17, type: "mixed", title: "Question 17", prompt: "From 6 distinct Math books and 4 distinct English books, 3 Math and 2 English books are chosen and placed in a row. If the <strong>2 English books must NOT be adjacent</strong>, how many arrangements are there?", label: "Ways = ", unit: "", steps: "1. Select the books: \\(C_3^6 \\times C_2^4 = 20 \\times 6 = 120\\).<br>2. Arrange 3 Math books (\\(3! = 6\\)), creating 4 gaps.<br>3. Place 2 English books in the 4 gaps: \\(P_2^4 = 12\\).<br>Total \\(= 120 \\times 6 \\times 12 = 8640\\)." },
+        { id: 18, type: "mixed", title: "Question 18", prompt: "From 6 men and 5 women, 4 distinct positions (Chair, Vice-Chair, Secretary, Treasurer) are filled. If the <strong>Chair must be a woman</strong> and the 4-person committee includes <strong>at least 2 men</strong>, how many ways can it be formed?", label: "Ways = ", unit: "", steps: "1. Pick the Chair (must be a woman): 5 choices (leaving 6 men and 4 women).<br>2. Fill the remaining 3 positions with at least 2 men:<br>• 2 men, 1 woman: \\(C_2^6 C_1^4 \\times 3! = 15 \\times 4 \\times 6 = 360\\)<br>• 3 men, 0 women: \\(C_3^6 \\times 3! = 20 \\times 6 = 120\\)<br>Remaining 3 positions = 480.<br>Total \\(= 5 \\times 480 = 2400\\)." },
+        { id: 19, type: "mixed", title: "Question 19", prompt: "How many 5-digit numbers without repetition can be formed from \\(1, 2, 3, 4, 5, 6, 7\\) such that the number contains <strong>exactly two even digits</strong> and <strong>those two even digits are adjacent</strong>?", label: "Count = ", unit: "", steps: "Even digits: {2, 4, 6} (3); Odd digits: {1, 3, 5, 7} (4).<br>1. Choose 2 even and 3 odd digits: \\(C_2^3 \\times C_3^4 = 3 \\times 4 = 12\\).<br>2. Bundle the 2 even digits into 1 block; arrange 4 units and internal order: \\(4! \\times 2! = 48\\).<br>Total \\(= 12 \\times 48 = 576\\)." },
+        { id: 20, type: "mixed", title: "Question 20", prompt: "7 distinct volunteers are assigned to 2 distinct centres (Centre X and Centre Y). If <strong>each centre must receive at least 2 volunteers</strong>, how many assignment plans are there?", label: "Plans = ", unit: "", steps: "Total unrestricted assignments \\(= 2^7 = 128\\). Subtract cases where Centre X or Centre Y gets 0 or 1 volunteer:<br>\\(128 - 2(C_0^7 + C_1^7) = 128 - 2(1 + 7) = 112\\)." }
+      ],
+      structQ: [
+        {
+          id: 21, type: "perm", title: "Question 21: Stage Photo Arrangement",
+          scenario: "Scenario: At a school awards ceremony, <strong>5 students</strong> and <strong>3 teachers</strong> (8 distinct people) stand in a single row for a photo.",
+          parts: [
+            { id: "21a", prompt: "(a) If there are no restrictions, how many arrangements are there?", label: "Ways = ", unit: "", steps: "\\(8! = 40320\\)." },
+            { id: "21b", prompt: "(b) If all 3 teachers must stand together, how many arrangements are there?", label: "Ways = ", unit: "", steps: "Treat the 3 teachers as 1 block (6 units total): \\(6! \\times 3! = 720 \\times 6 = 4320\\)." },
+            { id: "21c", prompt: "(c) If no two teachers are adjacent, <strong>and</strong> both ends of the row must be students, how many arrangements are there?", label: "Ways = ", unit: "", steps: "1. Arrange 5 students: \\(5! = 120\\).<br>2. Since both ends are students, teachers can only go into the 4 internal gaps between students: \\(P_3^4 = 24\\).<br>Total \\(= 120 \\times 24 = 2880\\)." }
+          ]
+        },
+        {
+          id: 22, type: "perm", title: "Question 22: 4-Digit Number Formation",
+          scenario: "Scenario: Using the digits \\(0, 1, 2, 3, 5, 6, 8\\) without repetition, a <strong>4-digit number</strong> is formed (thousands digit cannot be 0).",
+          parts: [
+            { id: "22a", prompt: "(a) How many different 4-digit numbers can be formed?", label: "Count = ", unit: "", steps: "Thousands digit has 6 nonzero choices; remaining 3 places: \\(6 \\times P_3^6 = 6 \\times 120 = 720\\)." },
+            { id: "22b", prompt: "(b) How many of these 4-digit numbers are <strong>multiples of 5</strong>?", label: "Count = ", unit: "", steps: "• Ends in 0: \\(P_3^6 = 120\\).<br>• Ends in 5: 5 choices for thousands (not 0 or 5), \\(P_2^5 = 20\\) for middle two: \\(5 \\times 20 = 100\\).<br>Total \\(= 120 + 100 = 220\\)." },
+            { id: "22c", prompt: "(c) How many of these 4-digit numbers are <strong>both odd and greater than 3000</strong>?", label: "Count = ", unit: "", steps: "Odd digits: {1, 3, 5}; thousands \\(\\ge 3\\): {3, 5, 6, 8}.<br>• Thousands is 6 or 8 (2): 3 choices for units, \\(P_2^5 = 20\\) for middle two \\(\\implies 2 \\times 3 \\times 20 = 120\\).<br>• Thousands is 3 or 5 (2): 2 choices for units, \\(P_2^5 = 20\\) for middle two \\(\\implies 2 \\times 2 \\times 20 = 80\\).<br>Total \\(= 120 + 80 = 200\\)." }
+          ]
+        },
+        {
+          id: 23, type: "comb", title: "Question 23: Medical Relief Team Selection",
+          scenario: "Scenario: A charity has <strong>8 doctors</strong> and <strong>6 nurses</strong>. A 5-member medical relief team is selected from these 14 people.",
+          parts: [
+            { id: "23a", prompt: "(a) If there are no restrictions, how many teams can be formed?", label: "Teams = ", unit: "", steps: "\\(C_5^{14} = 2002\\)." },
+            { id: "23b", prompt: "(b) If the team must contain <strong>exactly 3 doctors and 2 nurses</strong>, how many teams can be formed?", label: "Teams = ", unit: "", steps: "\\(C_3^8 \\times C_2^6 = 56 \\times 15 = 840\\)." },
+            { id: "23c", prompt: "(c) If the team must include <strong>at least 2 doctors and at least 2 nurses</strong>, and <strong>at least one</strong> of Dr. Chan or Dr. Lee must be selected, how many teams can be formed?", label: "Teams = ", unit: "", steps: "1. Teams with at least 2D &amp; 2N: \\(C_3^8 C_2^6 + C_2^8 C_3^6 = 840 + 560 = 1400\\).<br>2. Subtract teams excluding both Dr. Chan &amp; Dr. Lee (doctors from remaining 6): \\(C_3^6 C_2^6 + C_2^6 C_3^6 = 300 + 300 = 600\\).<br>Total \\(= 1400 - 600 = 800\\)." }
+          ]
+        },
+        {
+          id: 24, type: "comb", title: "Question 24: Playing Cards Combinations",
+          scenario: "Scenario: From a standard <strong>52-card deck</strong> (4 suits of 13 cards each; Hearts/Diamonds are red, Spades/Clubs are black), <strong>5 cards</strong> are drawn.",
+          parts: [
+            { id: "24a", prompt: "(a) How many 5-card hands contain <strong>exactly 3 Hearts and 2 Spades</strong>?", label: "Hands = ", unit: "", steps: "\\(C_3^{13} \\times C_2^{13} = 286 \\times 78 = 22308\\)." },
+            { id: "24b", prompt: "(b) How many 5-card hands contain <strong>at least 4 black cards</strong>?", label: "Hands = ", unit: "", steps: "• 4 black, 1 red: \\(C_4^{26} \\times C_1^{26} = 14950 \\times 26 = 388700\\).<br>• 5 black, 0 red: \\(C_5^{26} = 65780\\).<br>Total \\(= 388700 + 65780 = 454480\\)." },
+            { id: "24c", prompt: "(c) How many 5-card hands contain <strong>at least 1 card from each of the 4 suits</strong>?", label: "Hands = ", unit: "", steps: "Suit distribution must be (2, 1, 1, 1):<br>Choose the 2-card suit (\\(4\\)), pick 2 cards from it (\\(C_2^{13} = 78\\)), and pick 1 from each of the other 3 suits (\\(13^3 = 2197\\)):<br>\\(4 \\times 78 \\times 2197 = 685464\\)." }
+          ]
+        },
+        {
+          id: 25, type: "mixed", title: "Question 25: University Club Leadership & Seating",
+          scenario: "Scenario: A university club has <strong>7 male members</strong> and <strong>5 female members</strong> (12 members in total).",
+          parts: [
+            { id: "25a", prompt: "(a) If 4 members are chosen to form a working group with <strong>identical duties</strong>, how many groups can be formed?", label: "Groups = ", unit: "", steps: "\\(C_4^{12} = 495\\)." },
+            { id: "25b", prompt: "(b) If 4 members are chosen for 4 <strong>distinct roles</strong> (President, VP, Secretary, Treasurer) and the President and VP must be of <strong>opposite genders</strong>, how many ways can the 4 roles be filled?", label: "Ways = ", unit: "", steps: "1. President &amp; VP (1M, 1F in either order): \\(2 \\times 7 \\times 5 = 70\\).<br>2. Secretary &amp; Treasurer from remaining 10: \\(P_2^{10} = 90\\).<br>Total \\(= 70 \\times 90 = 6300\\)." },
+            { id: "25c", prompt: "(c) If 4 members (<strong>at least 1 male and at least 1 female</strong>) are chosen and seated in a row such that <strong>all selected female members sit together</strong>, how many arrangements are there?", label: "Ways = ", unit: "", steps: "• 3M, 1F: \\(C_3^7 C_1^5 \\times 4! = 35 \\times 5 \\times 24 = 4200\\).<br>• 2M, 2F: \\(C_2^7 C_2^5 \\times 3! \\times 2! = 21 \\times 10 \\times 6 \\times 2 = 2520\\).<br>• 1M, 3F: \\(C_1^7 C_3^5 \\times 2! \\times 3! = 7 \\times 10 \\times 2 \\times 6 = 840\\).<br>Total \\(= 4200 + 2520 + 840 = 7560\\)." }
+          ]
+        },
+        {
+          id: 26, type: "mixed", title: "Question 26: Tourists Accommodation & Sightseeing Bus",
+          scenario: "Scenario: <strong>8 distinct tourists</strong> travel together and need room and tour bus assignments.",
+          parts: [
+            { id: "26a", prompt: "(a) At a hotel, they are split into <strong>2 identical (unlabeled) rooms</strong> of 4 tourists each. How many ways can they be divided?", label: "Ways = ", unit: "", steps: "\\(\\frac{C_4^8 \\times C_4^4}{2!} = \\frac{70}{2} = 35\\)." },
+            { id: "26b", prompt: "(b) For a tour, they are assigned to <strong>Bus A</strong> (5 seats) and <strong>Bus B</strong> (3 seats). Ignoring seating order inside each bus, how many ways can they be assigned?", label: "Ways = ", unit: "", steps: "\\(C_5^8 = 56\\)." },
+            { id: "26c", prompt: "(c) Continuing from (b), Bus A has a row of 5 seats. If <strong>Tom and Jerry are both on Bus A, they must NOT sit next to each other</strong>. How many total ways can all 8 tourists be divided between Bus A and Bus B and the 5 passengers on Bus A be seated?", label: "Ways = ", unit: "", steps: "1. Unrestricted bus split &amp; Bus A seating: \\(C_5^8 \\times 5! = 56 \\times 120 = 6720\\).<br>2. Subtract cases where Tom &amp; Jerry are both on Bus A AND adjacent: \\(C_3^6 \\times 4! \\times 2! = 20 \\times 48 = 960\\).<br>Total \\(= 6720 - 960 = 5760\\)." }
+          ]
+        },
+        {
+          id: 27, type: "mixed", title: "Question 27: 6-Character Password Security",
+          scenario: "Scenario: A system requires a <strong>6-character password</strong> using uppercase letters (A–Z, 26 letters) and digits (0–9, 10 digits) — 36 characters in total.",
+          parts: [
+            { id: "27a", prompt: "(a) If characters <strong>cannot repeat</strong> and the password must be <strong>2 letters followed by 4 digits</strong>, how many passwords can be created?", label: "Passwords = ", unit: "", steps: "\\(P_2^{26} \\times P_4^{10} = 650 \\times 5040 = 3276000\\)." },
+            { id: "27b", prompt: "(b) If characters <strong>can repeat</strong> in any position, how many 6-character passwords contain <strong>at least one digit</strong>?", label: "Passwords = ", unit: "", steps: "\\(36^6 - 26^6 = 2176782336 - 308915776 = 1867866560\\)." },
+            { id: "27c", prompt: "(c) If characters <strong>cannot repeat</strong>, how many 6-character passwords contain <strong>exactly 2 letters and 4 digits</strong> (<strong>in any order</strong>)?", label: "Passwords = ", unit: "", steps: "Choose 2 positions for the letters (\\(C_2^6 = 15\\)), then fill letters and digits: \\(15 \\times P_2^{26} \\times P_4^{10} = 15 \\times 3276000 = 49140000\\)." }
+          ]
+        },
+        {
+          id: 28, type: "comb", title: "Question 28: Parallel Lines Geometry",
+          scenario: "Scenario: Two parallel lines \\(L_1\\) and \\(L_2\\) lie on a plane, with <strong>6 distinct points</strong> on \\(L_1\\) and <strong>5 distinct points</strong> on \\(L_2\\) (11 points in total).",
+          parts: [
+            { id: "28a", prompt: "(a) How many distinct straight lines pass through <strong>at least 2</strong> of these 11 points?", label: "Lines = ", unit: "", steps: "\\(L_1\\) and \\(L_2\\) (2 lines) + cross lines connecting 1 point on \\(L_1\\) to 1 point on \\(L_2\\) (\\(6 \\times 5 = 30\\)): \\(2 + 30 = 32\\)." },
+            { id: "28b", prompt: "(b) How many distinct <strong>triangles</strong> can be formed using 3 of these 11 points as vertices?", label: "Triangles = ", unit: "", steps: "\\(C_3^{11} - C_3^6 - C_3^5 = 165 - 20 - 10 = 135\\)." },
+            { id: "28c", prompt: "(c) How many distinct <strong>quadrilaterals</strong> can be formed using 4 of these 11 points as vertices?", label: "Quadrilaterals = ", unit: "", steps: "Must pick 2 points from \\(L_1\\) and 2 points from \\(L_2\\): \\(C_2^6 \\times C_2^5 = 15 \\times 10 = 150\\)." }
+          ]
+        },
+        {
+          id: 29, type: "comb", title: "Question 29: City Grid Paths with Roadblocks",
+          scenario: "Scenario: On a city grid, Eric walks from \\(A(0, 0)\\) to \\(B(5, 4)\\) by taking steps only <strong>East</strong> (right) or <strong>North</strong> (up).",
+          parts: [
+            { id: "29a", prompt: "(a) With no restrictions, how many different shortest paths are there?", label: "Paths = ", unit: "", steps: "5 East + 4 North = 9 steps: \\(C_4^9 = 126\\)." },
+            { id: "29b", prompt: "(b) If intersection \\(C(2, 2)\\) is closed due to roadworks, how many valid shortest paths are there?", label: "Paths = ", unit: "", steps: "Paths through \\(C\\) \\(= C_2^4 \\times C_2^5 = 6 \\times 10 = 60\\). Valid \\(= 126 - 60 = 66\\)." },
+            { id: "29c", prompt: "(c) If <strong>both</strong> \\(C(2, 2)\\) and \\(D(3, 3)\\) are closed, how many valid shortest paths are there?", label: "Paths = ", unit: "", steps: "Inclusion-Exclusion:<br>• Through \\(C\\): 60.<br>• Through \\(D\\): \\(C_3^6 \\times C_1^3 = 20 \\times 3 = 60\\).<br>• Through both \\(C\\) and \\(D\\): \\(C_2^4 \\times C_1^2 \\times C_1^3 = 6 \\times 2 \\times 3 = 36\\).<br>Through \\(C\\) or \\(D\\) \\(= 60 + 60 - 36 = 84\\). Valid \\(= 126 - 84 = 42\\)." }
+          ]
+        },
+        {
+          id: 30, type: "mixed", title: "Question 30: Football Squad Selection & Shootout Lineup",
+          scenario: "Scenario: A football squad has <strong>2 goalkeepers</strong>, <strong>6 defenders</strong>, <strong>6 midfielders</strong>, and <strong>4 strikers</strong> (18 players in total).",
+          parts: [
+            { id: "30a", prompt: "(a) The coach selects an 11-player starting lineup with <strong>1 goalkeeper, 4 defenders, 4 midfielders, and 2 strikers</strong>. How many starting lineups can be chosen?", label: "Lineups = ", unit: "", steps: "\\(C_1^2 \\times C_4^6 \\times C_4^6 \\times C_2^4 = 2 \\times 15 \\times 15 \\times 6 = 2700\\)." },
+            { id: "30b", prompt: "(b) After selecting an 11-player lineup as in (a), the coach appoints <strong>1 Captain</strong> and <strong>1 Vice-Captain</strong> (two different players) from those 11 players, where <strong>the goalkeeper cannot be Captain</strong>. How many total combinations of lineup + Captain/VC are there?", label: "Total = ", unit: "", steps: "1. Lineups: 2700.<br>2. Captain (10 non-GK options) and Vice-Captain (10 remaining options, including GK): \\(10 \\times 10 = 100\\).<br>Total \\(= 2700 \\times 100 = 270000\\)." },
+            { id: "30c", prompt: "(c) Instead, the coach picks <strong>5 players</strong> from the <strong>18-player squad</strong> for an ordered penalty shootout (1st to 5th shot). If <strong>no goalkeeper</strong> is chosen, the <strong>1st shot</strong> must be a striker, and the <strong>5th shot</strong> must be a striker or midfielder, how many shooting orders are there?", label: "Orders = ", unit: "", steps: "Pool of 16 outfielders (4 strikers, 6 midfielders, 6 defenders):<br>1. 1st shot (striker): 4 ways.<br>2. 5th shot (3 remaining strikers + 6 midfielders = 9 players): 9 ways.<br>3. Middle 3 shots from remaining 14 players: \\(P_3^{14} = 14 \\times 13 \\times 12 = 2184\\).<br>Total \\(= 4 \\times 9 \\times 2184 = 78624\\)." }
+          ]
+        }
+      ]
+    }
+  };
+
+  /* -----------------------------------------------------------
+     4. APPLICATION STATE & RENDERING
+     ----------------------------------------------------------- */
+  let currentLang = 'zh';
+  let currentMode = 'quiz';
+  let timerInterval = null;
+  let secondsElapsed = 0;
+  let answeredSet = new Set();
+  let submittedSet = new Set();
+  let correctSet = new Set();
+
+  function renderMath(el = document.body) {
+    if (typeof renderMathInElement === 'function') {
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  }
+
+  function selectLangCard(lang) {
+    document.querySelector(`input[name="lang-choice"][value="${lang}"]`).checked = true;
+    document.getElementById('lang-card-zh').classList.toggle('active', lang === 'zh');
+    document.getElementById('lang-card-en').classList.toggle('active', lang === 'en');
+    switchLanguage(lang);
+  }
+
+  function selectModeCard(mode) {
+    currentMode = mode;
+    document.querySelector(`input[name="mode-choice"][value="${mode}"]`).checked = true;
+    document.getElementById('mode-card-quiz').classList.toggle('active', mode === 'quiz');
+    document.getElementById('mode-card-exercise').classList.toggle('active', mode === 'exercise');
+  }
+
+  function renderGuides() {
+    const t = i18n[currentLang];
+    const html = `
+      <div class="guide-title">${t.guideTitle}</div>
+      <div class="guide-notes">${t.guideNotes}</div>
+      ${guideTableHTML}
+    `;
+    document.getElementById('start-guide-box').innerHTML = html;
+    document.getElementById('quiz-guide-box').innerHTML = html;
+  }
+
+  function switchLanguage(lang) {
+    currentLang = lang;
+    const t = i18n[currentLang];
+
+    document.getElementById('ui-title').textContent = t.title;
+    document.getElementById('ui-subtitle').textContent = t.subtitle;
+    document.getElementById('ui-topic').textContent = t.topicTag;
+    document.getElementById('lbl-lang').textContent = t.langLabel;
+    document.getElementById('lbl-mode').textContent = t.modeLabel;
+    document.getElementById('mode-quiz-title').textContent = t.modeQuizTitle;
+    document.getElementById('mode-quiz-sub').textContent = t.modeQuizSub;
+    document.getElementById('mode-ex-title').textContent = t.modeExTitle;
+    document.getElementById('mode-ex-sub').textContent = t.modeExSub;
+    document.getElementById('start-btn').textContent = t.startBtn;
+    document.getElementById('quiz-guide-summary').textContent = t.quizGuideSummary;
+
+    renderGuides();
+
+    if (document.getElementById('quiz-screen').style.display === 'block') {
+      document.getElementById('header-mode-badge').textContent = currentMode === 'quiz' ? t.badgeQuiz : t.badgeExercise;
+      document.getElementById('finish-btn').textContent = currentMode === 'quiz' ? t.finishQuizBtn : t.finishExBtn;
+      updateProgressDisplay();
+      updateTimerDisplay();
+      renderMath(document.body);
+    }
+  }
+
+  function startQuiz() {
+    const langChoice = document.querySelector('input[name="lang-choice"]:checked');
+    const modeChoice = document.querySelector('input[name="mode-choice"]:checked');
+    if (langChoice) currentLang = langChoice.value;
+    if (modeChoice) currentMode = modeChoice.value;
+
+    const t = i18n[currentLang];
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'block';
+
+    document.getElementById('header-mode-badge').textContent = currentMode === 'quiz' ? t.badgeQuiz : t.badgeExercise;
+    const finishBtn = document.getElementById('finish-btn');
+    finishBtn.textContent = currentMode === 'quiz' ? t.finishQuizBtn : t.finishExBtn;
+    finishBtn.disabled = false;
+    finishBtn.style.display = 'inline-block';
+
+    renderQuestions();
+    updateProgressDisplay();
+
+    if (timerInterval) clearInterval(timerInterval);
+    secondsElapsed = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      updateTimerDisplay();
+    }, 1000);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateTimerDisplay() {
+    const t = i18n[currentLang];
+    document.getElementById('timer-display').textContent = `${t.timeLabel}: ${secondsElapsed}${t.secLabel}`;
+  }
+
+  function updateProgressDisplay() {
+    const t = i18n[currentLang];
+    const count = currentMode === 'quiz' ? answeredSet.size : submittedSet.size;
+    document.getElementById('progress-display').textContent = `${t.progressLabel}: ${count} / ${totalPoints} ${t.answeredText}`;
+  }
+
+  function renderQuestions() {
+    const t = i18n[currentLang];
+    const wrapper = document.getElementById('questions-wrapper');
+    wrapper.innerHTML = '';
+
+    // Section 1 Heading
+    const sec1 = document.createElement('div');
+    sec1.className = 'section-heading';
+    sec1.textContent = t.sec1Heading;
+    wrapper.appendChild(sec1);
+
+    // Q1-Q20 Short Questions
+    t.shortQ.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-${q.id}`;
+      const btnStyle = currentMode === 'exercise' ? '' : 'display:none;';
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-title">${q.title}</div>
+          <span class="q-badge">${t.types[q.type]}</span>
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        <div class="input-row">
+          <span class="input-label">${q.label}</span>
+          <input type="text" id="ans${q.id}" placeholder="${t.placeholderText}" autocomplete="off" oninput="trackInput('${q.id}')">
+          ${q.unit ? `<span class="unit-text">${q.unit}</span>` : ''}
+          <button class="check-btn" id="btn${q.id}" style="${btnStyle}" onclick="submitIndividual('${q.id}')">${t.submitSingle}</button>
+        </div>
+        <div id="feedback${q.id}" class="feedback"></div>
+        <div id="steps${q.id}" class="steps-box">
+          <div class="steps-title">${t.stepsLabel}</div>
+          <div>${q.steps}</div>
+        </div>
+      `;
+      wrapper.appendChild(card);
+    });
+
+    // Section 2 Heading
+    const sec2 = document.createElement('div');
+    sec2.className = 'section-heading';
+    sec2.textContent = t.sec2Heading;
+    wrapper.appendChild(sec2);
+
+    // Q21-Q30 Structural Multi-Part Questions
+    t.structQ.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `card-${q.id}`;
+      const btnStyle = currentMode === 'exercise' ? '' : 'display:none;';
+
+      let partsHtml = '';
+      q.parts.forEach(part => {
+        partsHtml += `
+          <div class="sub-part-container">
+            <div class="sub-part-prompt">${part.prompt}</div>
+            <div class="input-row">
+              <span class="input-label">${part.label}</span>
+              <input type="text" id="ans${part.id}" placeholder="${t.placeholderText}" autocomplete="off" oninput="trackInput('${part.id}')">
+              ${part.unit ? `<span class="unit-text">${part.unit}</span>` : ''}
+              <button class="check-btn" id="btn${part.id}" style="${btnStyle}" onclick="submitIndividual('${part.id}')">${t.submitSingle}</button>
+            </div>
+            <div id="feedback${part.id}" class="feedback"></div>
+            <div id="steps${part.id}" class="steps-box">
+              <div class="steps-title">${t.stepsLabel}</div>
+              <div>${part.steps}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="q-header">
+          <div class="q-title">${q.title}</div>
+          <span class="q-badge">${t.types[q.type]}</span>
+        </div>
+        <div class="scenario-header">${q.scenario}</div>
+        ${partsHtml}
+      `;
+      wrapper.appendChild(card);
+    });
+
+    renderMath(wrapper);
+  }
+
+  function trackInput(qKey) {
+    if (currentMode === 'quiz') {
+      const val = document.getElementById(`ans${qKey}`).value.trim();
+      if (val !== '') {
+        answeredSet.add(qKey);
+      } else {
+        answeredSet.delete(qKey);
+      }
+      updateProgressDisplay();
+    }
+  }
+
+  function evaluateAndReveal(qKey) {
+    const t = i18n[currentLang];
+    const inputEl = document.getElementById(`ans${qKey}`);
+    const btnEl = document.getElementById(`btn${qKey}`);
+    const fbEl = document.getElementById(`feedback${qKey}`);
+    const stepsEl = document.getElementById(`steps${qKey}`);
+
+    const rawVal = inputEl.value.trim();
+    inputEl.disabled = true;
+    if (btnEl) btnEl.disabled = true;
+
+    const correct = isAnswerCorrect(qKey, rawVal);
+    if (correct) {
+      correctSet.add(qKey);
+      fbEl.className = 'feedback correct';
+      fbEl.textContent = t.correct;
+    } else {
+      correctSet.delete(qKey);
+      fbEl.className = 'feedback incorrect';
+      fbEl.textContent = t.incorrect;
+    }
+
+    stepsEl.style.display = 'block';
+    submittedSet.add(qKey);
+    renderMath(stepsEl);
+  }
+
+  function submitIndividual(qKey) {
+    if (currentMode !== 'exercise' || submittedSet.has(qKey)) return;
+    evaluateAndReveal(qKey);
+    updateProgressDisplay();
+  }
+
+  function finishQuiz() {
+    clearInterval(timerInterval);
+    const t = i18n[currentLang];
+
+    questionKeys.forEach(k => {
+      if (!submittedSet.has(k)) {
+        evaluateAndReveal(k);
+      }
+    });
+    updateProgressDisplay();
+
+    const score = correctSet.size;
+    const pct = (score / totalPoints) * 100;
+    let gradeWord = '';
+    let bannerClass = '';
+
+    if (pct === 100) {
+      gradeWord = t.grades.good;
+      bannerClass = 'banner-good';
+    } else if (pct >= 75) {
+      gradeWord = t.grades.nice;
+      bannerClass = 'banner-nice';
+    } else if (pct >= 40) {
+      gradeWord = t.grades.ok;
+      bannerClass = 'banner-ok';
+    } else {
+      gradeWord = t.grades.tryAgain;
+      bannerClass = 'banner-try';
+    }
+
+    const banner = document.getElementById('score-banner');
+    banner.className = bannerClass;
+    banner.innerHTML = `
+      <div style="font-size: 1.55rem; margin-bottom: 6px;">${gradeWord}</div>
+      <div style="font-size: 1.05rem; font-weight: 600;">
+        ${t.scoreSummaryLabel}: ${score} / ${totalPoints} (${pct.toFixed(1)}%) &nbsp;|&nbsp;
+        ${t.timeUsedLabel}: ${secondsElapsed}${t.secLabel}
+      </div>
+      <div>
+        <button class="restart-btn" onclick="restartQuiz()">${t.restartBtn}</button>
+      </div>
+    `;
+    banner.style.display = 'block';
+
+    const finishBtn = document.getElementById('finish-btn');
+    finishBtn.disabled = true;
+    finishBtn.style.display = 'none';
+
+    renderMath(document.getElementById('questions-wrapper'));
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function restartQuiz() {
+    clearInterval(timerInterval);
+    secondsElapsed = 0;
+    answeredSet.clear();
+    submittedSet.clear();
+    correctSet.clear();
+
+    questionKeys.forEach(k => {
+      const inputEl = document.getElementById(`ans${k}`);
+      const btnEl = document.getElementById(`btn${k}`);
+      const fbEl = document.getElementById(`feedback${k}`);
+      const stepsEl = document.getElementById(`steps${k}`);
+
+      if (inputEl) {
+        inputEl.value = '';
+        inputEl.disabled = false;
+      }
+      if (btnEl) {
+        btnEl.disabled = false;
+      }
+      if (fbEl) {
+        fbEl.textContent = '';
+        fbEl.className = 'feedback';
+      }
+      if (stepsEl) {
+        stepsEl.style.display = 'none';
+      }
+    });
+
+    document.getElementById('score-banner').style.display = 'none';
+    document.getElementById('quiz-screen').style.display = 'none';
+    document.getElementById('finish-btn').disabled = false;
+    document.getElementById('finish-btn').style.display = 'inline-block';
+    document.getElementById('start-screen').style.display = 'block';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initialize default Traditional Chinese Start Screen on load
+  window.addEventListener('DOMContentLoaded', () => {
+    switchLanguage('zh');
+    renderMath(document.body);
+  });
+</script>
+</body>
+</html>
